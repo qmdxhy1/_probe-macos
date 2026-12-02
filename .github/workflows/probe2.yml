@@ -1,0 +1,23 @@
+name: probe2
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  a_macos15:
+    runs-on: macos-15
+    steps:
+      - run: sw_vers
+  b_macos13:
+    runs-on: macos-13
+    steps:
+      - run: sw_vers
+  c_windows:
+    runs-on: windows-latest
+    steps:
+      - run: systeminfo | findstr /B /C:"OS Name"
+  d_ubuntu:
+    runs-on: ubuntu-latest
+    steps:
+      - run: uname -a
