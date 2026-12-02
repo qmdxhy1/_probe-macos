@@ -1,4 +1,14 @@
 name: probe
 
-on:/n  push:/n  workflow_dispatch:/n/njobs:/n  mac:/n    runs-on: macos-14
-    steps:/n      - run: sw_vers; xcodebuild -version
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - name: show
+        run: |
+          sw_vers
+          xcodebuild -version
